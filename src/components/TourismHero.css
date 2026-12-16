@@ -1,0 +1,189 @@
+.festival-header[data-immersive] {
+  margin-bottom: calc(-1 * var(--nav-height));
+  background: #0c211dbd;
+  box-shadow: inset 0 -1px #fff2;
+}
+.tour-hero {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--nav-height) 16px 68px;
+  background: #16332b;
+  color: #fffaf0;
+  text-align: center;
+}
+.tour-landscape,
+.tour-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.tour-landscape img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tour-landscape[data-align-top] {
+  top: var(--nav-height);
+}
+.tour-landscape[data-align-top] img {
+  transform-origin: center top;
+}
+.tour-alternate { opacity: 0; }
+.tour-alternate[data-visible="true"] { opacity: 1; }
+.tour-hero[data-paused="true"] .tour-landscape img { animation-play-state: paused; }
+.tour-switch {
+  position: absolute;
+  bottom: 20px;
+  right: clamp(10px, 4vw, 64px);
+  display: flex;
+  border-radius: 24px;
+  background: #07181075;
+}
+.tour-switch button {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 9vw, 40px);
+  height: 40px;
+}
+.tour-switch span {
+  width: 8px;
+  height: 8px;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+.tour-switch [aria-pressed="true"] span { background: white; }
+.tour-hero::before {
+  content: "";
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at center, #07181112 32%, #0615107a),
+    linear-gradient(#0718102b, #07181080 45%, #091e1669 65%, #091911ad);
+}
+.tour-copy {
+  width: 100%;
+  min-width: 0;
+  text-shadow: 0 3px 22px #07181070;
+}
+.tour-copy p,
+.tour-descend {
+  font-size: clamp(10px, 0.85vw, 14px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+.tour-copy p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+.tour-copy p::before,
+.tour-copy p::after {
+  content: "";
+  width: min(6vw, 60px);
+  height: 1px;
+  background: #f4d293;
+}
+.tour-copy h1 {
+  font:
+    400 min(9.7vw, 18vh, 168px) / 1.12 "Playfair Display",
+    Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0.2em 0 0;
+  text-wrap: balance;
+}
+.tour-descend {
+  position: absolute;
+  bottom: 0;
+  padding-inline: 18px;
+  font-size: 10px;
+  letter-spacing: 0.32em;
+}
+.tour-descend::after {
+  content: "";
+  display: block;
+  margin: 12px auto 0;
+  height: clamp(24px, 7vh, 88px);
+  width: 1px;
+  background: linear-gradient(transparent, white, transparent) center -130% / 100% 55% no-repeat #fff6;
+}
+.race-directory {
+  background: #153629;
+  padding-block: 48px;
+}
+.race-directory .race-shelf {
+  margin-top: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour-alternate { transition: opacity 1.5s ease-in-out; }
+  .tour-landscape img {
+    animation: tour-zoom 20s ease-in-out infinite alternate;
+  }
+  .tour-copy p,
+  .tour-copy h1 {
+    animation: tour-enter 0.95s cubic-bezier(0.18, 0.75, 0.21, 1) backwards;
+  }
+  .tour-copy h1 {
+    animation-delay: 0.16s;
+  }
+  .tour-descend::after {
+    animation: tour-pulse 2.3s ease-in-out infinite;
+  }
+}
+@keyframes tour-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes tour-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+@keyframes tour-pulse {
+  to {
+    background-position: center 230%;
+  }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .tour-copy h1 {
+    font-size: min(15vw, 12vh);
+    margin-block: 0.48em 0;
+  }
+  .tour-copy p {
+    letter-spacing: 0.14em;
+    gap: 0.5em;
+  }
+}
+@media (max-height: 480px) {
+  .tour-hero {
+    padding-bottom: 44px;
+  }
+  .tour-copy h1 {
+    font-size: min(9vw, 14vh);
+  }
+}
+:lang(te) .tour-copy h1 {
+  font-size: min(7vw, 13vh);
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  :lang(te) .tour-copy h1 {
+    font-size: 11vw;
+  }
+}

@@ -1,0 +1,787 @@
+﻿:root {
+  --nav-height: clamp(58px, 3.65vw, 76px);
+  --festival-width: min(76vw, 1480px);
+  --festival-paper: #fafaf7;
+  --pine: #122d20;
+  --orange: #e96817;
+  --hero-tail: clamp(118px, 7.5vw, 156px);
+  --race-overlap: clamp(88px, 5.6vw, 116px);
+  --card-gap: clamp(11px, 0.88vw, 18px);
+}
+.festival-width {
+  width: var(--festival-width);
+  margin-inline: auto;
+}
+main [id] {
+  scroll-margin-top: calc(var(--nav-height) + 14px);
+}
+main:has(.msh-stage) {
+  background: var(--festival-paper);
+}
+.partner-ribbon {
+  display: grid;
+  place-items: center;
+  height: clamp(57px, 3.7vw, 76px);
+  background: #fdfcf8;
+}
+.partner-ribbon span,
+.araku-emblem,
+.mini-emblem {
+  display: block;
+  background-image: url("../reference/araku-ultra-poster.webp");
+  background-repeat: no-repeat;
+}
+/* Use the two brand areas of the original 904 × 1280 artwork as a sprite. */
+.partner-ribbon span {
+  height: 85%;
+  max-width: calc(100% - 24px);
+  aspect-ratio: 830/76;
+  background-size: 108.916% auto;
+  background-position: 50% 3.16%;
+  mix-blend-mode: multiply;
+  filter: brightness(1.045) contrast(1.05);
+}
+.festival-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(108deg, #1f3d35f7, #283e34f5);
+  backdrop-filter: blur(14px);
+  color: white;
+}
+.nav-row,
+.nav-end,
+.festival-links,
+.mini-brand,
+.festival-languages,
+.festival-button,
+.nav-toggle {
+  display: flex;
+  align-items: center;
+}
+.nav-row {
+  height: var(--nav-height);
+  justify-content: space-between;
+  position: relative;
+  gap: 14px;
+}
+.mini-brand {
+  flex: none;
+  gap: 0;
+  line-height: 1;
+}
+.mini-emblem {
+  width: clamp(48px, 3.6vw, 74px);
+  aspect-ratio: 385/205;
+  background-size: 234.8% auto;
+  background-position: 57.5% 19.9%;
+  filter: grayscale(1) contrast(2.1) invert(1);
+  mix-blend-mode: screen;
+}
+.mini-word {
+  display: grid;
+  text-align: center;
+  font-weight: 900;
+}
+.mini-word b {
+  font:
+    900 clamp(19px, 1.45vw, 30px) / 0.95 "Inter",
+    sans-serif;
+  letter-spacing: 0.02em;
+  transform: scaleX(0.8);
+  margin-inline: -10%;
+}
+.mini-word small {
+  font-size: clamp(7px, 0.53vw, 10.5px);
+  letter-spacing: 0.17em;
+  color: #ff872e;
+  font-weight: 900;
+  margin-top: 3px;
+}
+.festival-links {
+  gap: clamp(12px, 1.15vw, 24px);
+  font-size: clamp(14px, 0.88vw, 18px);
+  white-space: nowrap;
+}
+@media (min-width: 1031px) and (max-width: 1500px) {
+  .festival-header .nav-row {
+    width: calc(100% - 40px);
+  }
+}
+html[lang="te"] .festival-links a {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+}
+@media (min-width: 1031px) and (max-width: 1199px) {
+  .festival-links a {
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+    line-height: 1.25;
+  }
+}
+#festival-menu {
+  max-width: min(300px, 100%);
+}
+.festival-header nav a[aria-current] {
+  font-weight: 700;
+}
+.festival-header nav a:hover,
+.festival-languages button:hover {
+  color: #ffb37d;
+}
+.nav-end {
+  gap: clamp(12px, 1.25vw, 27px);
+}
+.festival-languages {
+  font-size: clamp(13px, 0.87vw, 17px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.festival-languages button {
+  opacity: 0.7;
+  padding-block: 12px;
+}
+.festival-languages button[aria-pressed="true"] {
+  opacity: 1;
+  font-weight: 700;
+}
+.festival-languages::before {
+  content: "";
+  height: 1.1em;
+  margin-inline: 10px;
+  border-left: 1px solid #ffffff54;
+  order: 1;
+}
+.festival-languages button:last-child {
+  order: 2;
+}
+.festival-button {
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  color: white;
+  font-weight: 700;
+  background: var(--orange);
+  border: 1px solid transparent;
+  border-radius: clamp(6px, 0.5vw, 10px);
+  line-height: 1.2;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.festival-button:hover {
+  background: #c84f09;
+  transform: translateY(-1px);
+}
+.nav-end .festival-button {
+  padding: 0.72em 1.12em;
+  text-transform: uppercase;
+  font-size: clamp(12px, 0.74vw, 15px);
+}
+.nav-toggle {
+  justify-content: center;
+  width: 32px;
+  height: 40px;
+  margin-left: -10px;
+}
+.compact-icon,
+.compact-links,
+#festival-menu .festival-languages {
+  display: none;
+}
+#festival-menu {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: 220px;
+  max-height: calc(100svh - var(--nav-height));
+  overflow: auto;
+  background: #203b31;
+  box-shadow: 0 12px 24px #121b1424;
+  border-radius: 0 0 10px 10px;
+  padding: 10px 19px;
+  font-size: 15px;
+}
+#festival-menu a {
+  display: block;
+  padding: 10px 4px;
+}
+.page-hero {
+  padding-top: clamp(44px, 4vw, 78px);
+}
+
+/* The light in the valley keeps the live type legible through every photo transition. */
+.hero-shade {
+  background:
+    radial-gradient(ellipse 27% 50% at 50% 31%, #fffdf5e8 2%, #fffdf599 44%, transparent 80%),
+    linear-gradient(0deg, #0d2c20fa, #0b291c90 14%, transparent 39%);
+}
+.festival-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--pine);
+  line-height: 1.15;
+}
+.event-mark {
+  width: clamp(216px, 16.3vw, 336px);
+}
+.araku-emblem {
+  width: 100%;
+  aspect-ratio: 384/313;
+  background-size: 235.417% auto;
+  background-position: 57.5% 22.03%;
+  mix-blend-mode: multiply;
+  filter: contrast(1.05) brightness(1.14);
+}
+.event-edition {
+  display: flex;
+  align-items: center;
+  gap: 0.32em;
+  margin-top: 0.12em;
+  color: #df6519;
+  text-transform: uppercase;
+  font:
+    900 clamp(20px, 1.57vw, 32px) / 1 Inter,
+    sans-serif;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.event-edition:before,
+.event-edition:after {
+  content: "";
+  flex: 1;
+  height: 0.09em;
+  background: #e97521;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Reserve the full line while the opening screen is playing. */
+  .edition-letter {
+    position: relative;
+    visibility: hidden;
+    --delay: calc(150ms + var(--step) * 125ms);
+    animation: edition-type 125ms step-start var(--delay) forwards;
+  }
+  #intro ~ div .edition-letter,
+  #intro ~ div .edition-letter::after {
+    animation: none;
+  }
+  .edition-letter::after {
+    content: "";
+    position: absolute;
+    inset: 0.1em -0.03em 0.1em auto;
+    width: 0.07em;
+    background: currentColor;
+    opacity: 0;
+    animation: edition-caret 125ms step-end var(--delay);
+  }
+  .edition-letter:last-child::after {
+    animation-duration: 600ms;
+    animation-iteration-count: 2;
+  }
+  @keyframes edition-type {
+    to { visibility: visible; }
+  }
+  @keyframes edition-caret {
+    0% { opacity: 1; }
+    80%, 100% { opacity: 0; }
+  }
+}
+.event-motto {
+  font-size: clamp(11px, 0.83vw, 17px);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.22em;
+  margin-top: 0.6em;
+}
+.festival-intro h2 {
+  font-size: clamp(18px, 1.3vw, 27px);
+  text-transform: uppercase;
+  margin-top: 0.65em;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  text-shadow:
+    0 1px 9px #fff,
+    0 0 22px #fff;
+}
+.date-stroke {
+  background: url("./assets/date-brush.svg") center/100% 100% no-repeat;
+  color: white;
+  font-size: clamp(22px, 1.54vw, 31px);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-top: 0.35em;
+  padding: 0.36em 1.43em 0.42em;
+  line-height: 1.2;
+}
+.event-location {
+  display: flex;
+  gap: 0.42em;
+  align-items: center;
+  text-transform: uppercase;
+  font-size: clamp(12px, 0.82vw, 17px);
+  font-weight: 800;
+  margin-top: 0.33em;
+  text-shadow:
+    0 0 6px white,
+    0 0 12px white;
+}
+.event-location:hover {
+  text-decoration: underline;
+}
+.event-location svg {
+  fill: currentColor;
+  width: 1.23em;
+  height: 1.23em;
+}
+.event-location circle {
+  fill: #f3eee5;
+}
+.countdown,
+.ghost-button {
+  border: 1px solid #fff6;
+  box-shadow:
+    inset 0 1px 4px #fff2,
+    0 3px 10px #071b141a;
+  background: linear-gradient(165deg, #667267ab, #354337b8);
+  backdrop-filter: blur(14px);
+  color: white;
+}
+.countdown {
+  margin-top: clamp(14px, 1.12vw, 24px);
+  padding: 0.7em 1em 0.72em;
+  border-radius: 0.8em;
+  font-size: clamp(12px, 0.76vw, 16px);
+}
+.countdown p {
+  font-size: 1em;
+  letter-spacing: 0.01em;
+  font-weight: 700;
+}
+.countdown [role="timer"] {
+  display: flex;
+  margin-top: 0.52em;
+}
+.countdown [role="timer"] div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.17em;
+  width: 4.65em;
+  position: relative;
+}
+.countdown [role="timer"] div:first-child {
+  width: 5em;
+}
+.countdown [role="timer"] div + div:before {
+  content: ":";
+  font-weight: 700;
+  position: absolute;
+  bottom: 0.05em;
+  left: -0.1em;
+  opacity: 0.55;
+  font-size: 1.8em;
+}
+.countdown strong {
+  font-size: 2em;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.countdown span {
+  font-size: 0.8em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.entry-actions {
+  display: flex;
+  gap: clamp(10px, 0.88vw, 18px);
+  margin-top: clamp(16px, 1.12vw, 23px);
+}
+.entry-actions a {
+  font-size: clamp(14px, 0.9vw, 18px);
+  padding: 0.72em 1.22em;
+}
+.ghost-button:hover {
+  background: #1c382d;
+}
+
+.race-shelf {
+  position: relative;
+  grid-area: 2/1;
+  margin-top: calc(0px - var(--race-overlap));
+  padding-bottom: 6px;
+  color: #142522;
+  pointer-events: none;
+}
+.race-shelf h2,
+.festival-experiences h2 {
+  font-size: clamp(20px, 1.22vw, 25px);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  margin-bottom: 0.65em;
+}
+.race-shelf h2 {
+  color: white;
+  text-shadow: 0 1px 5px #00100875;
+}
+.race-viewport {
+  pointer-events: auto;
+  overflow: hidden;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+.race-slide {
+  display: flex;
+  min-width: 0;
+}
+.race-slide .distance-card {
+  width: 100%;
+}
+.distance-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--card-gap);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .distance-grid {
+    display: flex;
+    gap: 0;
+    margin-left: calc(-1 * var(--card-gap));
+    touch-action: pan-y pinch-zoom;
+  }
+  .race-slide {
+    flex: 0 0 max(20.2%, 210px);
+    padding-left: var(--card-gap);
+  }
+}
+.distance-card {
+  border: 1px solid #1b392426;
+  box-shadow:
+    0 2px 8px #0f261718,
+    0 1px 2px #1821190a;
+  border-radius: clamp(9px, 0.6vw, 12px);
+  transition:
+    transform 0.24s,
+    border-color 0.24s,
+    box-shadow 0.24s;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  padding: clamp(10px, 0.74vw, 15px);
+  background: linear-gradient(164deg, #f9faf4dc, #fffefa 77%);
+  backdrop-filter: blur(13px);
+  font-size: clamp(11.5px, 0.72vw, 14px);
+}
+.distance-card:is(:hover, :focus-visible) {
+  border-color: var(--orange);
+  box-shadow: 0 9px 16px #132b2033, inset 0 3px var(--orange);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .distance-card:is(:hover, :focus-visible) {
+    transform: translateY(-6px) scale(1.02);
+  }
+  .distance-start svg {
+    transform-origin: right bottom;
+    transition: transform 0.25s ease-out;
+  }
+  .distance-card:is(:hover, :focus-visible) .distance-start svg {
+    transform: scale(1.12);
+  }
+  .race-details {
+    transition: background-color 0.22s, color 0.22s;
+  }
+}
+.distance-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.88em;
+}
+.distance-line h3 {
+  font-size: 1.55em;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.distance-line h3.road-name {
+  font-size: 1.25em;
+}
+.distance-line span {
+  font-size: 0.8em;
+  line-height: 1.2;
+  color: white;
+  border-radius: 4px;
+  background: #53645c;
+  padding: 0.35em 0.5em;
+}
+.distance-card b {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.97em;
+}
+.distance-start,
+.distance-date {
+  color: #52574d;
+  display: flex;
+  align-items: center;
+}
+.distance-start {
+  position: relative;
+  margin: 0.29em 0 0.9em;
+  font-size: 0.96em;
+}
+.distance-start svg {
+  width: 44%;
+  position: absolute;
+  right: 0;
+  bottom: -0.12em;
+  color: #e06b17;
+}
+.distance-date {
+  gap: 5px;
+  text-transform: uppercase;
+  font-size: 0.96em;
+  margin-top: auto;
+}
+.race-details {
+  display: block;
+  line-height: 1.2;
+  border: 1px solid #172f2940;
+  border-radius: 6px;
+  text-align: center;
+  margin-top: 0.62em;
+  padding: 0.55em 0.15em;
+  font-weight: 700;
+}
+.distance-card:is(:hover, :focus-visible) .race-details {
+  background: #17382c;
+  color: white;
+}
+.festival-experiences {
+  grid-area: 3/1;
+  padding-block: clamp(24px, 1.7vw, 36px) 56px;
+  color: #132620;
+}
+.activity-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: transform 0.5s;
+}
+.activity-info .activity-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.89;
+}
+.activity-photo img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.festival-experiences button:hover .activity-photo {
+  transform: scale(1.035);
+}
+.activity-info {
+  width: min(92vw, 460px);
+  margin: auto;
+  color: var(--pine);
+  border-radius: 15px;
+}
+.activity-info::backdrop {
+  background: #091c17ae;
+}
+.activity-info article > button {
+  position: absolute;
+  z-index: 1;
+  right: 10px;
+  top: 10px;
+  border-radius: 50%;
+  background: #fff;
+  padding: 8px;
+}
+
+.activity-info article > div:last-child {
+  padding: 24px;
+}
+.activity-info h3 {
+  font-size: 24px;
+  font-weight: 700;
+}
+.activity-info p {
+  margin: 12px 0 20px;
+}
+@media (max-width: 1450px) {
+  :root {
+    --festival-width: min(87vw, 1160px);
+  }
+  .festival-links {
+    margin-left: 0;
+  }
+}
+@media (max-width: 1199px) {
+  :root {
+    --festival-width: calc(100% - 56px);
+  }
+  .festival-links {
+    font-size: 13px;
+    gap: 11px;
+  }
+  .distance-line span {
+    font-size: 9px;
+  }
+  .nav-end {
+    gap: 12px;
+  }
+  .nav-toggle {
+    margin-left: 0;
+  }
+}
+@media (max-width: 1030px) {
+  .festival-links,
+  .wide-icon {
+    display: none;
+  }
+  .compact-icon,
+  .compact-links {
+    display: block;
+  }
+  .distance-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .distance-card {
+    font-size: 13px;
+    padding: 14px;
+  }
+  .distance-start svg {
+    max-width: 88px;
+  }
+  .hero-shade {
+    background:
+      radial-gradient(ellipse 41% 56% at 50% 27%, #fffdf5ed, #fffdf584 57%, transparent 80%),
+      linear-gradient(0deg, #0d2c20fa, #0b291c90 15%, transparent 45%);
+  }
+}
+@media (max-width: 700px) {
+  :root {
+    --festival-width: calc(100% - 32px);
+    --hero-tail: 124px;
+    --race-overlap: 86px;
+  }
+  .partner-ribbon {
+    height: clamp(40px, 10vw, 58px);
+  }
+  .partner-ribbon span {
+    height: auto;
+    width: min(94vw, 510px);
+  }
+  .nav-end > .festival-languages {
+    display: none;
+  }
+  #festival-menu .festival-languages {
+    display: flex;
+    margin-left: 4px;
+  }
+  .event-mark {
+    width: clamp(178px, 50vw, 216px);
+  }
+  .event-edition {
+    font-size: clamp(17px, 4.65vw, 20px);
+  }
+  .event-motto {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+  .festival-intro h2 {
+    font-size: 17px;
+    max-width: 300px;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  .date-stroke {
+    font-size: clamp(17px, 4.8vw, 22px);
+  }
+  .event-location {
+    font-size: 11.5px;
+  }
+  .entry-actions a {
+    font-size: clamp(11px, 3.1vw, 14px);
+    padding: 12px 0.85em;
+    gap: 4px;
+  }
+  .entry-actions {
+    gap: 8px;
+  }
+  .distance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .distance-card {
+    padding: 11px;
+    font-size: clamp(11px, 3vw, 13px);
+  }
+  .distance-line h3.road-name {
+    font-size: 1.17em;
+  }
+  .race-shelf h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+  .festival-experiences h2 {
+    font-size: 18px;
+  }
+  .festival-experiences {
+    padding-bottom: 30px;
+  }
+  .msh-actions {
+    bottom: calc(var(--race-overlap) - 34px);
+  }
+  .msh-motion-choice {
+    bottom: 34px;
+    font-size: 11px;
+  }
+  .hero-shade {
+    background:
+      radial-gradient(ellipse 55% 60% at 50% 27%, #fffdf5ed, #fffdf58f 55%, transparent 84%),
+      linear-gradient(0deg, #0d2c20fa, #0b291c80 22%, transparent 45%);
+  }
+}
+@media (max-width: 370px) {
+  .nav-end {
+    gap: 5px;
+  }
+  .nav-end .festival-button {
+    font-size: 11px;
+    padding: 11px 9px;
+  }
+  .mini-emblem {
+    width: 39px;
+  }
+  .race-shelf h2 {
+    font-size: 16px;
+  }
+  .distance-card {
+    padding: 9px;
+  }
+  .distance-line span {
+    font-size: 8px;
+  }
+  .msh-steps button {
+    width: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festival-button,
+  .distance-card,
+  .activity-photo {
+    transition: none;
+  }
+}

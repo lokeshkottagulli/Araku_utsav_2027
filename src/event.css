@@ -1,0 +1,351 @@
+﻿.page-hero {
+  --banner-shade: linear-gradient(90deg, #0b251be6, #0b251ba6 46%, #0b251b29);
+  color: white;
+  background-color: #10291b;
+  background-size: cover;
+  background-position: center 57%;
+  padding: 136px 0 54px;
+}
+@media (max-width: 900px) {
+  .page-hero {
+    --banner-shade: linear-gradient(90deg, #0b251be6, #0b251b99);
+  }
+}
+.page-section {
+  padding-block: clamp(36px, 5vw, 80px);
+}
+.page-section h2,
+.panel h2,
+.page-section h3 {
+  font:
+    700 clamp(25px, 2.5vw, 36px) / 1.22 "Playfair Display",
+    serif;
+  color: #163523;
+  margin: 10px 0 18px;
+}
+.page-section h3 {
+  font-size: clamp(19px, 1.6vw, 23px);
+  margin: 8px 0;
+}
+.page-section p:not(.section-kicker) {
+  line-height: 1.75;
+  font-size: 15px;
+  margin-top: 10px;
+  color: #4d6155;
+}
+.page-section .section-kicker {
+  color: #88551e;
+}
+.page-section p.note {
+  margin-top: 20px;
+  font-size: 14px;
+}
+.two-col {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(30px, 6vw, 88px);
+}
+.panel {
+  background: #fffefa;
+  border: 1px solid #dddace;
+  padding: clamp(20px, 3vw, 44px);
+  border-radius: 18px;
+  box-shadow: 0 15px 50px #1c29140a;
+  min-width: 0;
+}
+.panel.place-panel {
+  display: flex;
+  overflow: hidden;
+  padding: 26px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.place-panel h3 {
+  margin-top: 30px;
+}
+.place-panel p {
+  flex: 1;
+  margin-bottom: 18px;
+}
+.choices,
+.links-row,
+.split-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.choices {
+  margin-bottom: 25px;
+}
+.split-heading {
+  justify-content: space-between;
+}
+.split-heading h2 {
+  margin-bottom: 0;
+}
+.choices button,
+.action,
+.text-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #845017;
+  font-size: 14px;
+  font-weight: 700;
+}
+.text-action:hover,
+.links-row a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.choices button,
+.action {
+  color: #153522;
+  background: transparent;
+  padding: 12px 20px;
+  border: 1px solid #15352245;
+  border-radius: 80px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.choices button:hover {
+  border-color: #153522;
+}
+.choices button[aria-pressed="true"],
+.action {
+  color: white;
+  background: #153522;
+}
+.action:hover {
+  background: #295838;
+}
+.links-row {
+  margin-top: 24px;
+  gap: 14px 26px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.text-action svg,
+.action svg,
+.notice > svg,
+.faq svg {
+  flex-shrink: 0;
+}
+.info-stack {
+  min-width: 0;
+  padding-block: 10px;
+}
+.info-stack > svg {
+  color: #976021;
+  margin-bottom: 15px;
+}
+.facts {
+  display: flex;
+  gap: 20px 9%;
+  flex-wrap: wrap;
+  padding: 22px 0;
+  border-block: 1px solid #dedfd4;
+  margin: 24px 0;
+}
+.facts dt,
+.agenda span {
+  font-size: 11px;
+  color: #795222;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.facts dd {
+  font-size: 17px;
+  margin-top: 5px;
+  font-weight: 700;
+}
+.course-track {
+  padding: 20px;
+  background: #153522;
+  color: white;
+  border-radius: 12px;
+}
+.course-track svg[role="img"] {
+  width: 100%;
+  margin: 10px auto;
+  max-height: 320px;
+}
+.notice {
+  background: #ebe9db;
+  display: flex;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 14px;
+  align-items: flex-start;
+}
+.notice h3 {
+  margin-top: 0;
+}
+.agenda {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 25px;
+  border-block-start: 1px solid #e0dfd6;
+  padding: 18px 0;
+}
+.agenda h3 {
+  margin: 4px 0;
+}
+.agenda:hover h3 {
+  color: #90591a;
+}
+.agenda time {
+  font-size: 24px;
+  font-weight: 700;
+  color: #976021;
+}
+.form-label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 18px;
+}
+.form-label .field {
+  display: block;
+  margin-top: 7px;
+  font-weight: 400;
+  font-size: 16px;
+}
+.step {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  border-top: 1px solid #1635232b;
+  padding: 18px 0;
+}
+.step strong {
+  font:
+    700 20px "Playfair Display",
+    serif;
+  color: #945b19;
+}
+.faq {
+  border-top: 1px solid #13321836;
+  padding-block: 18px;
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq[open] summary svg {
+  transform: rotate(45deg);
+}
+.gallery-shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 4/3;
+  display: block;
+  background: #173522;
+  color: white;
+}
+.gallery-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s;
+}
+.gallery-shot:hover img {
+  transform: scale(1.05);
+}
+.gallery-shot span {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  position: absolute;
+  inset: auto 0 0;
+  text-align: left;
+  font-weight: 600;
+  padding: 48px 20px 18px;
+  background: linear-gradient(transparent, #06180feb);
+}
+.photo-dialog {
+  margin: auto;
+  background: transparent;
+  max-width: 95vw;
+  max-height: 95dvh;
+  color: white;
+}
+.photo-dialog::backdrop {
+  background: #040f0bef;
+}
+.photo-dialog img {
+  max-height: 80dvh;
+  max-width: 92vw;
+  border-radius: 8px;
+}
+.photo-dialog button {
+  background: #081b14ad;
+  padding: 10px;
+  border-radius: 100%;
+}
+.photo-dialog div {
+  margin-top: 10px;
+}
+.page-section th,
+.page-section td {
+  padding: 12px;
+  border-bottom: 1px solid #dedfd4;
+}
+@media (max-width: 767px) {
+  .two-col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-hero {
+    padding: 110px 0 38px;
+  }
+  .choices {
+    gap: 7px;
+  }
+  .choices button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .agenda {
+    grid-template-columns: 55px 1fr auto;
+    gap: 10px;
+  }
+  .agenda time {
+    font-size: 18px;
+  }
+  .agenda h3 {
+    font-size: 16px;
+  }
+  .gallery-shot {
+    aspect-ratio: 3/4;
+  }
+  .gallery-shot span {
+    font-size: 13px;
+    padding: 42px 10px 14px;
+  }
+  .notice {
+    padding: 18px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 639px) {
+  main > section.px-5 > .container-page,
+  footer > .container-page {
+    width: 100%;
+  }
+}

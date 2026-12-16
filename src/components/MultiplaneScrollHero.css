@@ -1,0 +1,137 @@
+﻿.msh-stage {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: var(--festival-paper);
+}
+.msh-stage[data-pinned] {
+  height: calc(var(--msh-panel, 100svh) + 100svh * var(--msh-length));
+}
+.msh-viewport {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  display: grid;
+  overflow: hidden;
+  isolation: isolate;
+}
+.msh-stage[data-pinned] > .msh-viewport {
+  position: sticky;
+  top: var(--nav-height);
+}
+.msh-art {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  position: relative;
+  background: #e9e7da;
+}
+.msh-camera,
+.msh-plane,
+.msh-overlay > .hero-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.msh-camera {
+  transform-origin: 25% 17%;
+}
+.msh-plane {
+  transform-origin: 50% 72%;
+}
+.msh-plane:not(:first-child) {
+  opacity: 0;
+}
+.msh-plane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--msh-focus, 50% 50%);
+  user-select: none;
+}
+.msh-overlay {
+  grid-area: 1/1;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: clamp(24px, 2.1vw, 44px) 15px var(--hero-tail);
+}
+.msh-actions {
+  position: absolute;
+  bottom: calc(var(--hero-tail) - 3px);
+  right: max(22px, (100% - var(--festival-width)) / 2);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.msh-steps {
+  display: flex;
+}
+.msh-steps button {
+  width: 26px;
+  height: 44px;
+  padding: 0 4px;
+}
+.msh-steps button::before {
+  content: "";
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffffff80;
+}
+.msh-steps button[aria-pressed="true"]::before {
+  background: #ff8935;
+}
+.msh-steps button:hover::before {
+  background: white;
+}
+.msh-view {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff99;
+  background: #10291b55;
+}
+.msh-view:hover {
+  background: #10291bcc;
+}
+.msh-motion-choice {
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.msh-actions button:focus-visible {
+  outline: 2px solid #edb853;
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .msh-actions {
+    bottom: calc(var(--race-overlap) - 35px);
+    gap: 4px;
+    right: 14px;
+    z-index: 3;
+  }
+  .msh-steps button {
+    width: 21px;
+    padding-inline: 2px;
+  }
+  .msh-view {
+    width: 34px;
+    height: 34px;
+  }
+  .msh-motion-choice {
+    position: absolute;
+    right: 0;
+    white-space: nowrap;
+    bottom: 38px;
+  }
+}
+.msh-plane picture {
+  display: contents;
+}
+@media (max-width: 660px) {
+  .msh-plane img {
+    object-position: var(--msh-phone-focus, var(--msh-focus, 50% 50%));
+  }
+}
