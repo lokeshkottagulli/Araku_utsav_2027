@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import culture from "../assets/culture.jpg";
+import highlightsVideo from "../../images/gemini_generated_video_996d56c8.mp4";
 import { LazyMotion, domAnimation, m, useScroll, useTransform, useReducedMotion } from "motion/react";
 import ridge from "../assets/hero/ridge-sunrise-wide.webp";
 import valley from "../assets/hero/valley-enhanced.webp";
@@ -19,6 +20,7 @@ export const banners = {
     alignTop: true,
   },
   "/festival-highlights": {
+    video: highlightsVideo,
     title: ["Festival Highlights", "ఉత్సవ విశేషాలు"],
     label: ["Araku Utsav · 2027", "అరకు ఉత్సవం · 2027"],
     image: "/guide/araku-panorama.webp",
@@ -63,11 +65,33 @@ export default function TourismHero({ banner, te }) {
   const [second, setSecond] = useState(false);
   const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
+  const video = useRef(null);
+  const [muted, setMuted] = useState(true);
+  const [failed, setFailed] = useState(false);
+  const showVideo = banner.video && !failed && !reduced;
+  const [playing, setPlaying] = useState(false);
+  const [inView, setInView] = useState(false);
   useEffect(() => {
-    if (!ready || paused || reduced) return;
+    if (!showVideo) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry.intersectionRatio >= 0.9);
+    }, { threshold: 0.9 });
+    observer.observe(hero.current);
+    return () => observer.disconnect();
+  }, [showVideo]);
+  useEffect(() => {
+    const player = video.current;
+    if (!player) return;
+    if (paused) player.pause();
+    else player.play().catch(error => {
+      if (error.name !== "AbortError") setPaused(true);
+    });
+  }, [paused, showVideo]);
+  useEffect(() => {
+    if (showVideo || !ready || paused || reduced) return;
     const timer = window.setInterval(() => setSecond(current => !current), 8000);
     return () => window.clearInterval(timer);
-  }, [ready, paused, reduced]);
+  }, [ready, paused, reduced, showVideo]);
   const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
   const drift = useTransform(scrollYProgress, [0, 1], ["0%", "32%"]);
   const rise = useTransform(scrollYProgress, [0, 1], [0, -96]);
@@ -76,20 +100,26 @@ export default function TourismHero({ banner, te }) {
   const lang = te ? 1 : 0;
   return (
     <LazyMotion features={domAnimation}>
-      <section className="tour-hero" ref={hero} aria-labelledby="tour-title" data-paused={paused}>
+      <section className="tour-hero" ref={hero} aria-labelledby="tour-title" data-paused={paused}
+        data-video-playing={showVideo && playing && inView ? "true" : undefined}>
         <m.div
           className="tour-landscape"
           data-align-top={banner.alignTop}
           style={reduced ? undefined : { y: drift }}
         >
-          <img
+          {showVideo ? (
+            <video ref={video} src={banner.video} poster={banner.image}
+              onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+              muted={muted} loop playsInline aria-hidden="true" onError={() => setFailed(true)}
+              onVolumeChange={event => setMuted(event.currentTarget.muted)} />
+          ) : <img
             src={banner.image}
             alt=""
             style={{ objectPosition: banner.focus }}
             {...{ fetchpriority: "high" }}
-          />
+          />}
         </m.div>
-        <m.div
+        {!showVideo && <m.div
           className="tour-landscape tour-alternate"
           data-align-top={banner.secondAlignTop}
           data-visible={second}
@@ -97,7 +127,7 @@ export default function TourismHero({ banner, te }) {
         >
           <img src={banner.second} alt="" style={{ objectPosition: banner.secondFocus }}
             onLoad={() => setReady(true)} />
-        </m.div>
+        </m.div>}
         <m.div className="tour-copy" style={foreground}>
           <p>{banner.label[lang]}</p>
           <h1 id="tour-title">{banner.title[lang]}</h1>
@@ -105,7 +135,26 @@ export default function TourismHero({ banner, te }) {
         <m.a className="tour-descend" href="#section-content" style={foreground}>
           {te ? "కిందకు" : "Descend"}
         </m.a>
-        {ready && (
+        {showVideo ? (
+          <div className="tour-switch">
+            <button type="button"
+              aria-label={muted ? (te ? "శబ్దం ఆన్ చేయండి" : "Unmute video") : (te ? "శబ్దం ఆఫ్ చేయండి" : "Mute video")}
+              onClick={() => {
+                const player = video.current;
+                player.muted = !player.muted;
+                setMuted(player.muted);
+                if (!player.muted && player.paused) {
+                  player.play().then(() => setPaused(false)).catch(() => setPaused(true));
+                }
+              }}>
+              {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+            </button>
+            <button type="button" onClick={() => setPaused(!paused)}
+              aria-label={paused ? (te ? "వీడియో ప్లే చేయండి" : "Play video") : (te ? "వీడియో ఆపండి" : "Pause video")}>
+              {paused ? <Play size={14}/> : <Pause size={14}/>}
+            </button>
+          </div>
+        ) : ready && (
           <div className="tour-switch" role="group" aria-label={te ? "చిత్రాలు" : "Banner images"}>
             {[false, true].map((value, index) => (
               <button key={index} type="button" aria-pressed={second === value}

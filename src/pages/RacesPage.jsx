@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { RaceCards } from "../components/FestivalCards";
+import TrailRunner from "../components/TrailRunner";
 import { money, official, races } from "../data/event";
 import clouds from "../assets/hero/clouds.webp";
 import balloons from "../assets/hero/araku-sunrise.webp";
@@ -103,7 +104,8 @@ export default function RacesPage({ te }) {
       <div className="race-directory">
         <RaceCards te={te} />
       </div>
-      <div className="container-page py-14 md:py-20">
+      <TrailRunner te={te} />
+      <div className="container-page pt-5 pb-14 md:pb-20">
         <section>
           <p className="section-kicker text-[#874411]">
             {te ? "అరకు అల్ట్రా · 12–14 ఫిబ్రవరి 2027" : "Araku Ultra · 12–14 February 2027"}

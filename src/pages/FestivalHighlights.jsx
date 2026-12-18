@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Music, Palette, Store, Users, Tent, Mountain, Wind } from "lucide-react";
+import { ArrowUpRight, Music, Palette, Store, Users } from "lucide-react";
 import balloons from "../assets/hero/araku-sunrise.webp";
 import trails from "../assets/hero/clouds.webp";
+import market from "../../images/Bustling Market Beneath Forested Hills.png";
 import { mapLink } from "../data/event";
+import CircularTestimonials from "@/components/ui/circular-testimonials";
+import CulturalGuide from "../components/CulturalGuide";
 
 const traditions = [
   [
@@ -31,7 +34,7 @@ const traditions = [
   ],
   [
     Store,
-    "/guide/crafts.webp",
+    market,
     "Market stalls & food courts",
     "హస్తకళలు, వంటకాలు",
     "Look for lacquer toys, embroidery, horticultural displays and Van Dhan Vikas Kendra stalls. Pair a local millet dish with a tasting of Araku coffee.",
@@ -40,23 +43,62 @@ const traditions = [
 ];
 const adventure = [
   [
-    Wind,
     balloons,
     "Above the valley",
     "ఆకాశ విహారం",
-    "The 2026 programme announced balloons at Padmapuram Gardens, paragliding and paramotoring at Madagada, and helicopter rides from Chaparai.",
-    "2026లో పద్మాపురంలో హాట్ ఎయిర్ బెలూన్లు, మాడగడలో పారాగ్లైడింగ్, పారామోటరింగ్, చాపరాయి నుంచి హెలికాప్టర్ విహారాలు ప్రకటించారు.",
+    "Hot air balloons featured in the 2026 programme at Padmapuram Gardens. Check the festival schedule for any 2027 launch times and viewing areas.",
+    "2026 ఉత్సవ కార్యక్రమాల్లో పద్మాపురం గార్డెన్స్‌లో హాట్ ఎయిర్ బెలూన్లను ప్రకటించారు. 2027లో బెలూన్లు ఎగిరే సమయాలు, వీక్షణ ప్రదేశాల కోసం ఉత్సవ షెడ్యూల్ చూడండి.",
   ],
   [
-    Mountain,
+    "/adventure/paragliding.webp",
+    "Paragliding",
+    "పారాగ్లైడింగ్",
+    "The 2026 festival programme listed paragliding at Madagada. Check the 2027 festival announcements for flight dates, prices and booking details before planning your visit.",
+    "2026 ఉత్సవ కార్యక్రమాల్లో మాడగడలో పారాగ్లైడింగ్‌ను ప్రకటించారు. ప్రయాణానికి ముందు తేదీలు, ధరలు, బుకింగ్ వివరాల కోసం 2027 ఉత్సవ ప్రకటనలు చూడండి.",
+  ],
+  [
+    "/adventure/paramotor.webp",
+    "Paramotoring",
+    "పారామోటరింగ్",
+    "A paramotor pairs a paraglider wing with a small engine and propeller. Madagada was listed for paramotoring in 2026. Check whether passenger flights return in 2027.",
+    "పారామోటరింగ్‌లో పారాగ్లైడర్‌తో పాటు చిన్న ఇంజిన్, ప్రొపెల్లర్ ఉపయోగిస్తారు. 2026లో మాడగడలో ఈ కార్యక్రమాన్ని ప్రకటించారు. 2027లో సందర్శకులకు విహారాలు ఉంటాయో తెలుసుకోండి.",
+  ],
+  [
+    "/adventure/helicopter.webp",
+    "Helicopter rides",
+    "హెలికాప్టర్ విహారం",
+    "The 2026 programme named Chaparai as the departure point for helicopter rides. If rides return, check the boarding location, flight duration and fare before heading out.",
+    "2026 కార్యక్రమంలో హెలికాప్టర్ విహారాలకు చాపరాయిని ప్రారంభ స్థలంగా ప్రకటించారు. మళ్లీ ఈ విహారాలు ఉంటే బయలుదేరే ముందు ఎక్కే ప్రదేశం, ప్రయాణ సమయం, ధర తెలుసుకోండి.",
+  ],
+  [
+    "/adventure/zipline.webp",
+    "Ziplining & rope cycling",
+    "జిప్‌లైన్, రోప్ సైక్లింగ్",
+    "Glide along a cable on a zipline or pedal across on a suspended bicycle. Ask local operators which activities are open and whether you need to reserve a time slot.",
+    "జిప్‌లైన్‌పై జారుతూ లేదా తీగపై సైకిల్ తొక్కుతూ అవతలి వైపుకు చేరుకోవచ్చు. ఏవి అందుబాటులో ఉన్నాయో, ముందుగా సమయం బుక్ చేసుకోవాలో స్థానిక నిర్వాహకులను అడగండి.",
+  ],
+  [
+    "/adventure/atv.webp",
+    "ATV rides",
+    "ఏటీవీ రైడ్లు",
+    "Ask local operators about all-terrain vehicle rides around Araku. Compare the route length and riding time, and check whether the price includes a guide.",
+    "అరకు పరిసరాల్లో ఏటీవీ రైడ్ల గురించి స్థానిక నిర్వాహకులను అడగండి. మార్గం పొడవు, ప్రయాణ సమయం పోల్చి చూసి, ధరలో గైడ్ సేవలు కూడా ఉంటాయో తెలుసుకోండి.",
+  ],
+  [
     trails,
     "Ridges & trails",
     "కొండ బాటలు",
-    "Ask local operators about ziplining, rope cycling and ATV rides, or arrange a guided walk to a ridge or waterfall in the Eastern Ghats.",
-    "జిప్‌లైన్, రోప్ సైక్లింగ్, ఏటీవీ రైడ్ల గురించి అడగండి. గైడ్‌తో కొండలు లేదా జలపాతాలను సందర్శించండి.",
+    "Plan a guided walk along an Eastern Ghats ridge. Ask your guide about the climb and the return time so you can fit the walk between festival events.",
+    "స్థానిక గైడ్‌తో తూర్పు కనుమల్లో కొండ బాటలపై నడకకు ప్రణాళిక వేసుకోండి. ఉత్సవ కార్యక్రమాల మధ్య వెళ్లి వచ్చేందుకు ఎంత ఎత్తు ఎక్కాలో, తిరిగి రావడానికి ఎంత సమయం పడుతుందో అడగండి.",
   ],
   [
-    Tent,
+    "/adventure/waterfall.webp",
+    "Waterfall walks",
+    "జలపాతాల వైపు నడక",
+    "For a walk to Katika Waterfalls, ask a local guide where the walking trail starts, how far you can travel by vehicle and how long to allow for the round trip.",
+    "కటిక జలపాతానికి వెళ్లాలంటే వాహనంలో ఎంత దూరం వెళ్లవచ్చో, నడక ఎక్కడ మొదలవుతుందో, వెళ్లి రావడానికి ఎంత సమయం పడుతుందో స్థానిక గైడ్‌ను అడగండి.",
+  ],
+  [
     "/guide/camp.webp",
     "Camping in the hills",
     "కొండల్లో బస",
@@ -137,7 +179,6 @@ const sources = [
   ["Ministry of Tourism · Visakha Utsav", "https://utsav.gov.in/public/view-event/visakha-utsav"],
 ];
 export default function FestivalHighlights({ te, cultural = false }) {
-  const items = cultural ? traditions : adventure;
   const highlightsTitle = te ? "ఉత్సవ విశేషాలు" : "Festival Highlights";
   const cultureTitle = te ? "సాంస్కృతిక కార్యక్రమాలు" : "Cultural Events";
   return (
@@ -179,39 +220,53 @@ export default function FestivalHighlights({ te, cultural = false }) {
               ? "సాహసాలు, ఆకాశ విహారం"
               : "Adventure & aerial activities"}
         </h2>
-        <div
-          className={
-            items === traditions ? "mt-6 grid gap-5 md:grid-cols-2" : "mt-6 grid gap-5 md:grid-cols-3"
-          }
-        >
-          {items.map(([Icon, image, title, name, copy, local]) => (
-            <article key={title} className="group overflow-hidden rounded-2xl bg-white shadow-sm">
-              <div className="relative aspect-video overflow-hidden">
-                <img
-                  src={image}
-                  alt={image === "/guide/araku-acrobats-2025.jpg" ? (te ? "అరకు చలి ఉత్సవం 2025లో విన్యాసాలు" : "Acrobats balancing on stage at Araku Chali Utsav 2025") : ""}
-                  loading="lazy"
-                  className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
-                />
-                {image !== "/guide/dhimsa.webp" && (
-                  <span className="absolute bottom-3 left-3 rounded bg-black/65 px-2 py-1 text-xs text-white">
-                    {image === "/guide/araku-acrobats-2025.jpg"
-                      ? (te ? "అరకు చలి ఉత్సవం 2025" : "Araku Chali Utsav 2025")
-                      : (te ? "ప్రతీకాత్మక చిత్రం" : "Illustrative image")}
-                  </span>
-                )}
-              </div>
-              <div className="p-6">
-                <h3 className="flex items-center gap-3 text-xl font-bold">
-                  <Icon className="shrink-0 text-[#a14d16]" />
-                  {te ? name : title}
-                </h3>
-                <p className="mt-2 leading-7 text-forest/85">{te ? local : copy}</p>
-              </div>
-            </article>
-          ))}
-        </div>
+        {cultural ? (
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {traditions.map(([Icon, image, title, name, copy, local]) => (
+              <article key={title} className="group overflow-hidden rounded-2xl bg-white shadow-sm">
+                <div className="relative aspect-video overflow-hidden">
+                  <img
+                    src={image}
+                    alt={image === "/guide/araku-acrobats-2025.jpg" ? (te ? "అరకు చలి ఉత్సవం 2025లో విన్యాసాలు" : "Acrobats balancing on stage at Araku Chali Utsav 2025") : ""}
+                    loading="lazy"
+                    className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                  />
+                  {image !== "/guide/dhimsa.webp" && (
+                    <span className="absolute bottom-3 left-3 rounded bg-black/65 px-2 py-1 text-xs text-white">
+                      {image === "/guide/araku-acrobats-2025.jpg"
+                        ? (te ? "అరకు చలి ఉత్సవం 2025" : "Araku Chali Utsav 2025")
+                        : (te ? "ప్రతీకాత్మక చిత్రం" : "Illustrative image")}
+                    </span>
+                  )}
+                </div>
+                <div className="p-6">
+                  <h3 className="flex items-center gap-3 text-xl font-bold">
+                    <Icon className="shrink-0 text-[#a14d16]" />
+                    {te ? name : title}
+                  </h3>
+                  <p className="mt-2 leading-7 text-forest/85">{te ? local : copy}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-6">
+            <CircularTestimonials
+              intervalMs={2000}
+              pauseOnNavigate={false}
+              te={te}
+              testimonials={adventure.map(([src, title, name, copy, local]) => ({
+                src,
+                objectPosition: src === balloons ? "90% center" : undefined,
+                name: te ? name : title,
+                designation: te ? "??????????? ??????" : "Illustrative image",
+                quote: te ? local : copy,
+              }))}
+            />
+          </div>
+        )}
       </section>
+      {cultural && <CulturalGuide te={te} />}
       <section className="mt-14">
         {!cultural && (
           <>

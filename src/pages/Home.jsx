@@ -1,3 +1,4 @@
+import JourneyPath from "../components/JourneyPath";
 import mobileDawn from "../assets/hero/araku-sunrise-mobile.webp";
 import dawn from "../assets/hero/araku-sunrise.webp";
 import { RaceCards, FestivalCards } from "../components/FestivalCards";
@@ -50,6 +51,7 @@ export default function Home({ t, language }) {
   const te = language === "te";
   return (
     <>
+      <JourneyPath />
       <MultiplaneScrollHero
         planes={landscapes}
         scrollLength={1.2}

@@ -1,0 +1,113 @@
+.trail-runner {
+  overflow: hidden;
+  position: relative;
+  height: clamp(68px, 6vw, 92px);
+  pointer-events: none;
+}
+.trail-runner::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 7% 0;
+  border-bottom: 1px dashed #99511955;
+}
+.race-pack {
+  display: flex;
+  align-items: end;
+  width: max-content;
+  --runner-gap: clamp(12px, calc(50vw - 135px), 5cm);
+  gap: var(--runner-gap);
+  height: 100%;
+  margin-left: 2%;
+}
+.race-pack svg {
+  flex: none;
+  height: 100%;
+  width: auto;
+  --cycle: .56s;
+  --phase: -.34s;
+}
+.race-pack svg:nth-child(odd) {
+  transform: translateY(-4%) scale(.9);
+  z-index: 0;
+}
+.race-pack svg:nth-child(2) {
+  z-index: 1;
+  position: relative;
+  left: calc(var(--runner-gap) * var(--runner-offset));
+}
+.race-finish {
+  z-index: 2;
+  position: absolute;
+  right: clamp(22px, 2.5vw, 50px);
+  top: 4%;
+  bottom: 6%;
+  width: 12px;
+  background: repeating-conic-gradient(#142f29 0 25%, white 0 50%) 0 0 / 12px 12px;
+  border: 1px solid #142f29;
+  color: white;
+}
+.race-finish::before {
+  content: attr(data-label);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ac3711;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font: 800 10px/1.4 sans-serif;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .race-pack {
+    margin-left: 0;
+    animation: cross-trail 12s linear -4s infinite;
+  }
+  .trail-runner .runner-body { transform: translateY(1px); }
+  .trail-runner .stride { animation: runner-stride var(--cycle) linear infinite; }
+  .trail-runner .calf { animation: runner-knee var(--cycle) linear infinite; }
+  .trail-runner .shoe { animation: runner-ankle var(--cycle) linear infinite; }
+  .trail-runner .swing { animation: runner-arm var(--cycle) ease-in-out infinite; }
+  .race-pack .far { --offset: calc(var(--cycle) / 2); }
+  .race-pack svg :is(.stride, .calf, .shoe, .swing) {
+    animation-delay: calc(var(--phase) - var(--offset, 0s));
+  }
+}
+@media (max-width: 768px) {
+  .race-pack { animation-duration: 7s; animation-delay: -2.8s; }
+}
+@keyframes cross-trail {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100vw); }
+}
+@keyframes runner-stride {
+  0%,100% { transform: rotate(-14deg); }
+  17% { transform: rotate(-7deg); }
+  35% { transform: rotate(16deg); }
+  46% { transform: rotate(24deg); }
+  60% { transform: rotate(3deg); }
+  78% { transform: rotate(-40deg); }
+  88% { transform: rotate(-36deg); }
+}
+@keyframes runner-knee {
+  0%,100% { transform: rotate(7deg); }
+  17% { transform: rotate(18deg); }
+  35% { transform: rotate(12deg); }
+  46% { transform: rotate(23deg); }
+  60% { transform: rotate(74deg); }
+  73% { transform: rotate(101deg); }
+  78% { transform: rotate(85deg); }
+  88% { transform: rotate(34deg); }
+}
+@keyframes runner-ankle {
+  0%,100% { transform: rotate(7deg); }
+  17% { transform: rotate(-10deg); }
+  35% { transform: rotate(-11deg); }
+  46% { transform: rotate(-4deg); }
+  60% { transform: rotate(-15deg); }
+  78% { transform: rotate(-22deg); }
+  88% { transform: rotate(0deg); }
+}
+@keyframes runner-arm {
+  0%,100% { transform: rotate(35deg); }
+  35% { transform: rotate(-46deg); }
+  80% { transform: rotate(40deg); }
+}
