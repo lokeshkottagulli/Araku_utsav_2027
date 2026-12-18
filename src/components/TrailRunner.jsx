@@ -67,7 +67,7 @@ function randomOffset() {
   return (Math.random() < 0.5 ? -1 : 1) * (0.2 + Math.random() * 0.45);
 }
 
-export default function TrailRunner({ te }) {
+export default function TrailRunner() {
   const [offset, setOffset] = useState(randomOffset);
   return (
     <div className="trail-runner" aria-hidden="true">
@@ -77,7 +77,6 @@ export default function TrailRunner({ te }) {
         }}>
         {jerseys.map(color => <Runner key={color} color={color} />)}
       </div>
-      <div className="race-finish" data-label={te ? "గమ్యం" : "FINISH"} />
     </div>
   );
 }

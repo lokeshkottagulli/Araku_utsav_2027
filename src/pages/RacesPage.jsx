@@ -104,7 +104,7 @@ export default function RacesPage({ te }) {
       <div className="race-directory">
         <RaceCards te={te} />
       </div>
-      <TrailRunner te={te} />
+      <TrailRunner />
       <div className="container-page pt-5 pb-14 md:pb-20">
         <section>
           <p className="section-kicker text-[#874411]">
